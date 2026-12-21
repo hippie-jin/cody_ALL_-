@@ -14,6 +14,7 @@
   --color-muted: #6b6b6b;
   --color-surface: #ffffff;
   --color-on-primary: #2b2b2b;
+  --color-header: #ffe3d6;
 
   /* 폰트 */
   --font-base: system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -32,6 +33,7 @@
   --color-primary: #ff9a7f;
   --color-muted: #b5afbf;
   --color-surface: #2b2735;
+  --color-header: #3d3552;
 }
 
 /* ===== 2. 기본 스타일 ===== */
@@ -68,6 +70,11 @@ h2 {
   justify-content: space-between;
   align-items: center;
   padding: var(--space-md);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-bg);
+  transition: background-color 0.2s;
 }
 
 .logo {
@@ -100,6 +107,41 @@ h2 {
 
 .nav-menu.active {
   display: flex;
+}
+
+.site-header.scrolled {
+  background-color: var(--color-header);
+}
+
+.logo,
+.nav-menu a {
+  color: var(--color-text);
+}
+
+/* ===== 스크롤 ===== */
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.scroll-top {
+  display: none;
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 10;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.scroll-top.visible {
+  display: block;
 }
 
 /* ===== 프로젝트 카드 ===== */

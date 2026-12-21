@@ -57,3 +57,24 @@ themeToggle.addEventListener('click', () => {
 
 // 페이지를 열 때 한 번 실행: 저장된 테마 복원
 renderTheme();
+
+// ===== 스크롤 =====
+const HEADER_SCROLL_Y = 60;
+const TOP_BUTTON_SCROLL_Y = 300;
+
+const siteHeader = 
+document.querySelector('.site-header');
+const scrollTopButton = document.querySelector('.scroll-top');
+
+const updateScrollUI = () => {
+  siteHeader.classList.toggle('scrolled', window.scrollY >= HEADER_SCROLL_Y);
+  scrollTopButton.classList.toggle('visible', window.scrollY >= TOP_BUTTON_SCROLL_Y);
+};
+
+window.addEventListener('scroll', updateScrollUI);
+
+scrollTopButton.addEventListener('click', () => {
+  window.scrollTo({ top: 0 });
+});
+
+updateScrollUI();
