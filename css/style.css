@@ -24,6 +24,16 @@
   --space-lg: 2rem;
 }
 
+/* 다크 모드: 색상 변수만 덮어쓰기 */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #1e1b26;
+  --color-text: #f5f1ea;
+  --color-primary: #ff9a7f;
+  --color-muted: #b5afbf;
+  --color-surface: #2b2735;
+}
+
 /* ===== 2. 기본 스타일 ===== */
 body {
   margin: 0;
@@ -64,6 +74,13 @@ h2 {
   font-size: 1.25rem;
   font-weight: bold;
   text-decoration: none;
+}
+
+.theme-toggle {
+  margin-left: auto;
+  margin-right: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
 }
 
 .menu-toggle {

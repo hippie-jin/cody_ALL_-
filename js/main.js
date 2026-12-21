@@ -35,3 +35,25 @@ navLinks.forEach((link) => {
     menuToggle.setAttribute('aria-expanded', false);
   });
 });
+
+// ===== 다크 모드 =====
+const themeToggle = document.querySelector('.theme-toggle');
+
+// 상태: 저장된 값이 없으면 'light'
+let theme = localStorage.getItem('theme') || 'light';
+
+// 상태를 화면에 그리기
+const renderTheme = () => {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeToggle.textContent = theme === 'dark' ? '라이트 모드' : '다크 모드';
+};
+
+// 이벤트: 상태 변경 → 저장 → 다시 그리기
+themeToggle.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', theme);
+  renderTheme();
+});
+
+// 페이지를 열 때 한 번 실행: 저장된 테마 복원
+renderTheme();
