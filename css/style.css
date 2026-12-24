@@ -120,7 +120,7 @@ h2 {
 
 /* ===== 스크롤 ===== */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5rem; /* 헤더 높이만큼 스크롤 위치 조정 */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -142,6 +142,20 @@ html {
 
 .scroll-top.visible {
   display: block;
+}
+
+/* ===== 스크롤 애니메이션 ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .reveal.show {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ===== 프로젝트 카드 ===== */

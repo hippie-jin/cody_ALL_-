@@ -78,3 +78,21 @@ scrollTopButton.addEventListener('click', () => {
 });
 
 updateScrollUI();
+
+// ===== 스크롤 애니메이션 =====
+const REVEAL_THRESHOLD = 0.2;
+const revealSections = document.querySelectorAll('section');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting) {
+      target.classList.add('show');
+      revealObserver.unobserve(target);
+    }
+  });
+}, { threshold: REVEAL_THRESHOLD });
+
+revealSections.forEach((section) => {
+  section.classList.add('reveal');
+  revealObserver.observe(section);
+});
