@@ -96,3 +96,50 @@ revealSections.forEach((section) => {
   section.classList.add('reveal');
   revealObserver.observe(section);
 });
+
+// ===== 문의 폼 =====
+const contactForm = document.querySelector('#contact-form');
+const FORM_FIELDS = ['name', 'email', 'message'];
+
+const EMPTY_MESSAGES = {
+  name: '이름을 입력해 주세요.',
+  email: '이메일을 입력해 주세요.',
+  message: '메시지를 입력해 주세요.',
+};
+
+// 상태: 칸별 에러 문구 ('' 이면 에러 없음)
+const formState = {
+  errors: { name: '', email: '', message: '' },
+};
+
+// 값 하나를 검사해 에러 문구를 돌려줌
+const validateField = (fieldName, value) => {
+  if (value.trim() === '') {
+    return EMPTY_MESSAGES[fieldName];
+  }
+  return '';
+};
+
+// 상태를 화면에 그리기
+const renderFormErrors = () => {
+  FORM_FIELDS.forEach((fieldName) => {
+    const input = document.querySelector(`#${fieldName}`);
+    const errorText = document.querySelector(`#${fieldName}-error`);
+    const errorMessage = formState.errors[fieldName];
+
+    errorText.textContent = errorMessage;
+    input.setAttribute('aria-invalid', errorMessage !== '');
+  });
+};
+
+// 이벤트: 제출 → 기본 동작 막기 → 검사(상태 변경) → 다시 그리기
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  FORM_FIELDS.forEach((fieldName) => {
+    const { value } = document.querySelector(`#${fieldName}`);
+    formState.errors[fieldName] = validateField(fieldName, value);
+  });
+
+  renderFormErrors();
+});

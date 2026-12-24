@@ -71,17 +71,20 @@
     <section id="contact">
       <h2>Contact</h2>
       <form id="contact-form" novalidate>
-        <div>
+        <div class="form-field">
           <label for="name">이름</label>
-          <input type="text" id="name" name="name">
+          <input type="text" id="name" name="name" aria-describedby="name-error">
+          <p class="error-message" id="name-error"></p>
         </div>
-        <div>
+        <div class="form-field">
           <label for="email">이메일</label>
-          <input type="email" id="email" name="email">
+          <input type="email" id="email" name="email" aria-describedby="email-error">
+          <p class="error-message" id="email-error"></p>
         </div>
-        <div>
+        <div class="form-field">
           <label for="message">메시지</label>
-          <textarea id="message" name="message" rows="5"></textarea>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+          <p class="error-message" id="message-error"></p>
         </div>
         <button type="submit" class="button">보내기</button>
       </form>

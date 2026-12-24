@@ -15,6 +15,7 @@
   --color-surface: #ffffff;
   --color-on-primary: #2b2b2b;
   --color-header: #ffe3d6;
+  --color-error: #c0392b;
 
   /* 폰트 */
   --font-base: system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -34,6 +35,7 @@
   --color-muted: #b5afbf;
   --color-surface: #2b2735;
   --color-header: #3d3552;
+  --color-error: #ff8a80;
 }
 
 /* ===== 2. 기본 스타일 ===== */
@@ -197,6 +199,33 @@ transition: transform 0.2s, box-shadow 0.2s;}
 :focus-visible {
   outline: 3px solid var(--color-text);
   outline-offset: 3px;
+}
+
+/* ===== 문의 폼 ===== */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: var(--space-md);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 2px solid var(--color-muted);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.error-message {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
 }
 
 /* ===== 5. 태블릿 이상 (768px~) ===== */
