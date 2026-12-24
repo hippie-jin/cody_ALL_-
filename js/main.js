@@ -180,3 +180,100 @@ FORM_FIELDS.forEach((fieldName) => {
     renderForm();
   });
 });
+
+// ===== GitHub 프로젝트 =====
+const GITHUB_USERNAME = 'hippie-jin';
+const REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
+
+const projectStatus = document.querySelector('#project-status');
+const projectGrid = document.querySelector('#project-grid');
+const retryButton = document.querySelector('#retry-button');
+
+const STATUS_MESSAGES = {
+  loading: '프로젝트를 불러오는 중...',
+  success: '',
+  error: '프로젝트를 불러올 수 없습니다.',
+  empty: '표시할 프로젝트가 없습니다.',
+};
+
+// 상태: 요청 단계와 받은 저장소 목록
+const projectState = {
+  status: 'loading',
+  repos: [],
+};
+
+// 외부 글자의 특수 문자를 안전한 기호로 바꿈
+const escapeHTML = (text) =>
+  String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+// https://github.com/ 주소만 허용
+const getSafeUrl = (url) => {
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.protocol === 'https:' && parsedUrl.hostname === 'github.com') {
+      return parsedUrl.href;
+    }
+  } catch (error) {
+    // 주소 형식이 아니면 아래의 '#'을 사용
+  }
+  return '#';
+};
+
+// 저장소 객체 하나 → 카드 HTML 글자
+const createProjectCard = ({ name, description, html_url, language, stargazers_count }) => `
+  <article class="project-card">
+    <h3>${escapeHTML(name)}</h3>
+    <p>${escapeHTML(description || '설명이 없습니다.')}</p>
+    <p class="project-meta">언어: ${escapeHTML(language || '정보 없음')} · ⭐ ${Number(stargazers_count)}</p>
+    <a href="${escapeHTML(getSafeUrl(html_url))}" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a>
+  </article>
+`;
+
+// 상태를 화면에 그리기
+const renderProjects = () => {
+  const { status, repos } = projectState;
+
+  projectStatus.textContent = STATUS_MESSAGES[status];
+  retryButton.hidden = status !== 'error';
+  projectGrid.innerHTML = status === 'success'
+    ? repos.map(createProjectCard).join('')
+    : '';
+};
+
+// 요청 → 응답 확인 → JSON으로 변환
+const fetchRepos = async () => {
+  const response = await fetch(REPOS_URL);
+
+  if (!response.ok) {
+    throw new Error(`GitHub API 요청 실패: ${response.status}`);
+  }
+
+  return response.json();
+};
+
+// 불러오기 전체 흐름: 로딩 → (성공 | 빈 목록 | 에러)
+const loadProjects = async () => {
+  projectState.status = 'loading';
+  renderProjects();
+
+  try {
+    const repos = await fetchRepos();
+    projectState.repos = repos;
+    projectState.status = repos.length === 0 ? 'empty' : 'success';
+  } catch (error) {
+    console.error('불러오기 실패:', error.message);
+    projectState.status = 'error';
+  }
+
+  renderProjects();
+};
+
+retryButton.addEventListener('click', loadProjects);
+
+// 페이지를 열 때 한 번만 요청
+loadProjects();

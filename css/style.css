@@ -178,6 +178,15 @@ transition: transform 0.2s, box-shadow 0.2s;}
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
+.project-meta {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.button[hidden] {
+  display: none;
+}
+
 /* ===== 버튼 ===== */
 .button {
   display: inline-block;
