@@ -228,6 +228,11 @@ transition: transform 0.2s, box-shadow 0.2s;}
   font-size: 0.9rem;
 }
 
+.form-status {
+  margin-top: var(--space-md);
+  font-weight: bold;
+}
+
 /* ===== 5. 태블릿 이상 (768px~) ===== */
 @media (min-width: 768px) {
   .menu-toggle {

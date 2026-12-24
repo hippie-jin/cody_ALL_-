@@ -99,7 +99,10 @@ revealSections.forEach((section) => {
 
 // ===== 문의 폼 =====
 const contactForm = document.querySelector('#contact-form');
+const formStatus = document.querySelector('#form-status'); // 새로
 const FORM_FIELDS = ['name', 'email', 'message'];
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // 새로
+const SUCCESS_MESSAGE = '입력 검증이 완료되었습니다. 실제 전송 기능은 연결되지 않았습니다.'; // 새로
 
 const EMPTY_MESSAGES = {
   name: '이름을 입력해 주세요.',
@@ -107,21 +110,28 @@ const EMPTY_MESSAGES = {
   message: '메시지를 입력해 주세요.',
 };
 
-// 상태: 칸별 에러 문구 ('' 이면 에러 없음)
+// 상태: 칸별 에러 문구 + 성공 여부
 const formState = {
   errors: { name: '', email: '', message: '' },
+  isSuccess: false, // 새로
 };
 
 // 값 하나를 검사해 에러 문구를 돌려줌
 const validateField = (fieldName, value) => {
-  if (value.trim() === '') {
+  const trimmedValue = value.trim();
+
+  if (trimmedValue === '') {
     return EMPTY_MESSAGES[fieldName];
+  }
+  // 새로: 이메일 형식 검사
+  if (fieldName === 'email' && !EMAIL_PATTERN.test(trimmedValue)) {
+    return '이메일 형식이 올바르지 않습니다. 예: hippie@example.com';
   }
   return '';
 };
 
 // 상태를 화면에 그리기
-const renderFormErrors = () => {
+const renderForm = () => {
   FORM_FIELDS.forEach((fieldName) => {
     const input = document.querySelector(`#${fieldName}`);
     const errorText = document.querySelector(`#${fieldName}-error`);
@@ -130,9 +140,12 @@ const renderFormErrors = () => {
     errorText.textContent = errorMessage;
     input.setAttribute('aria-invalid', errorMessage !== '');
   });
+
+  // 새로: 성공 안내
+  formStatus.textContent = formState.isSuccess ? SUCCESS_MESSAGE : '';
 };
 
-// 이벤트: 제출 → 기본 동작 막기 → 검사(상태 변경) → 다시 그리기
+// 이벤트 1: 제출 → 기본 동작 막기 → 전체 검사 → 다시 그리기
 contactForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
@@ -141,5 +154,29 @@ contactForm.addEventListener('submit', (event) => {
     formState.errors[fieldName] = validateField(fieldName, value);
   });
 
-  renderFormErrors();
+  // 새로: 에러가 하나도 없으면 성공
+  formState.isSuccess = FORM_FIELDS.every(
+    (fieldName) => formState.errors[fieldName] === ''
+  );
+
+  if (formState.isSuccess) {
+    contactForm.reset();
+  }
+
+  renderForm();
+});
+
+// 새로: 이벤트 2: 입력 중 → 에러가 있던 칸만 다시 검사
+FORM_FIELDS.forEach((fieldName) => {
+  const input = document.querySelector(`#${fieldName}`);
+
+  input.addEventListener('input', () => {
+    formState.isSuccess = false;
+
+    if (formState.errors[fieldName] !== '') {
+      formState.errors[fieldName] = validateField(fieldName, input.value);
+    }
+
+    renderForm();
+  });
 });
