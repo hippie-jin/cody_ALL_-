@@ -16,6 +16,7 @@
   --color-on-primary: #2b2b2b;
   --color-header: #ffe3d6;
   --color-error: #c0392b;
+  --color-link: #c2410c;
 
   /* 폰트 */
   --font-base: system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -36,6 +37,7 @@
   --color-surface: #2b2735;
   --color-header: #3d3552;
   --color-error: #ff8a80;
+    --color-link: #ff9a7f;
 }
 
 /* ===== 2. 기본 스타일 ===== */
@@ -48,7 +50,7 @@ body {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-link);
 }
 
 /* ===== 3. 모바일 기본 레이아웃 ===== */
