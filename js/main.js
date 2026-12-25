@@ -81,8 +81,7 @@ updateScrollUI();
 
 // ===== 스크롤 애니메이션 =====
 const REVEAL_THRESHOLD = 0.2;
-const revealSections = document.querySelectorAll('section');
-
+const revealSections = document.querySelectorAll('section:not(#projects)');
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(({ isIntersecting, target }) => {
     if (isIntersecting) {
@@ -243,6 +242,11 @@ const renderProjects = () => {
   projectGrid.innerHTML = status === 'success'
     ? repos.map(createProjectCard).join('')
     : '';
+    // 새로 그린 카드를 하나씩 관찰
+  projectGrid.querySelectorAll('.project-card').forEach((card) => {
+    card.classList.add('reveal');
+    revealObserver.observe(card);
+  });
 };
 
 // 요청 → 응답 확인 → JSON으로 변환
