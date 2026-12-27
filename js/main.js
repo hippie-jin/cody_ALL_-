@@ -187,6 +187,8 @@ const REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pu
 const projectStatus = document.querySelector('#project-status');
 const projectGrid = document.querySelector('#project-grid');
 const retryButton = document.querySelector('#retry-button');
+const moreButton = document.querySelector('#more-button');
+const INITIAL_VISIBLE_COUNT = 3;
 
 const STATUS_MESSAGES = {
   loading: '프로젝트를 불러오는 중...',
@@ -199,6 +201,7 @@ const STATUS_MESSAGES = {
 const projectState = {
   status: 'loading',
   repos: [],
+  showAll: false,
 };
 
 // 외부 글자의 특수 문자를 안전한 기호로 바꿈
@@ -235,14 +238,23 @@ const createProjectCard = ({ name, description, html_url, language, stargazers_c
 
 // 상태를 화면에 그리기
 const renderProjects = () => {
-  const { status, repos } = projectState;
+  const { status, repos, showAll } = projectState;
+  const visibleRepos = showAll ? repos : repos.slice(0, INITIAL_VISIBLE_COUNT);
+  const hiddenCount = repos.length - INITIAL_VISIBLE_COUNT;
 
   projectStatus.textContent = STATUS_MESSAGES[status];
   retryButton.hidden = status !== 'error';
+
   projectGrid.innerHTML = status === 'success'
-    ? repos.map(createProjectCard).join('')
+    ? visibleRepos.map(createProjectCard).join('')
     : '';
-    // 새로 그린 카드를 하나씩 관찰
+
+  // 더보기 버튼: 성공했고, 숨길 카드가 있을 때만 표시
+  moreButton.hidden = status !== 'success' || hiddenCount <= 0;
+  moreButton.textContent = showAll ? '접기' : `더보기 (${hiddenCount}개)`;
+  moreButton.setAttribute('aria-expanded', showAll);
+
+  // 새로 그린 카드를 하나씩 관찰
   projectGrid.querySelectorAll('.project-card').forEach((card) => {
     card.classList.add('reveal');
     revealObserver.observe(card);
@@ -279,6 +291,16 @@ const loadProjects = async () => {
 };
 
 retryButton.addEventListener('click', loadProjects);
+
+// 이벤트: 더보기/접기 → 상태 뒤집기 → 다시 그리기
+moreButton.addEventListener('click', () => {
+  projectState.showAll = !projectState.showAll;
+  renderProjects();
+
+  if (!projectState.showAll) {
+    document.querySelector('#projects').scrollIntoView();
+  }
+});
 
 // 페이지를 열 때 한 번만 요청
 loadProjects();

@@ -207,6 +207,10 @@ transition: transform 0.2s, box-shadow 0.2s;}
   display: none;
 }
 
+.more-button {
+  margin-top: var(--space-lg);
+}
+
 /* ===== 버튼 ===== */
 .button {
   display: inline-block;
