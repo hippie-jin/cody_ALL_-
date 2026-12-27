@@ -182,7 +182,7 @@ FORM_FIELDS.forEach((fieldName) => {
 
 // ===== GitHub 프로젝트 =====
 const GITHUB_USERNAME = 'hippie-jin';
-const REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
+const REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=100`;
 
 const projectStatus = document.querySelector('#project-status');
 const projectGrid = document.querySelector('#project-grid');
@@ -267,8 +267,9 @@ const loadProjects = async () => {
 
   try {
     const repos = await fetchRepos();
-    projectState.repos = repos;
-    projectState.status = repos.length === 0 ? 'empty' : 'success';
+    const describedRepos = repos.filter(({ description }) => description);
+    projectState.repos = describedRepos;
+    projectState.status = describedRepos.length === 0 ? 'empty' : 'success';
   } catch (error) {
     console.error('불러오기 실패:', error.message);
     projectState.status = 'error';
